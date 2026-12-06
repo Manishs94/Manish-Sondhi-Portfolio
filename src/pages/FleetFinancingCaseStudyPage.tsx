@@ -204,6 +204,13 @@ const additionalSections = [
           and confirm the structured output removes the translation work while keeping the stored
           rule inspectable and editable.
         </p>
+        <p className="text-sm text-portfolio-text-light leading-relaxed mb-4">
+          The full flow, its guard rails, and its limits are covered in{' '}
+          <Link to="/work/ai-advance-rule" className="text-portfolio-accent underline hover:no-underline">
+            AI Rule: Writing Advance Rules in Plain Language
+          </Link>
+          .
+        </p>
         <p className="text-xs text-portfolio-text-light italic leading-relaxed border-l-2 border-gray-300 pl-4">
           What the frames do not show is how the interpretation is validated or how errors are
           caught, so this case study does not claim the AI output was accurate or shipped. A Credit
@@ -307,7 +314,7 @@ const FleetFinancingCaseStudyPage = () => {
           problemTitle="A System, Not a Screen"
           problemText="The design problem was not a screen. It was a system: let an administrator define those four kinds of rules once, bundle them, and have each loan inherit the right package, while still letting an authorized user override a rule on a specific loan, with a record of what changed."
           hardDecisionIntro="Rules Live at the Product Level; Loans Inherit and Override."
-          hardDecisionBody={'The problem: if every loan officer typed their own advance percentages and limits, two loans on the same product would disagree and nobody could audit why. The decision: rules are authored once in Administration under the loan product, then applied to loans. Each rule carries an explicit Override Allowed setting with Override Permissions, and the loan record has distinct states for a rule that can be edited ("Edit Rule"), one that cannot ("No Override"), and a loan-specific addition ("Add Custom Advance Rule", "Add Custom Concentration"). Policy stays central; exceptions are visible and permissioned rather than silent.'}
+          hardDecisionBody={'The problem: if every loan officer typed their own advance percentages and limits, two loans on the same product would disagree and nobody could audit why.\n\nThe decision: rules are authored once in Administration under the loan product and applied to loans. Whether a loan can change a rule is itself a setting on the rule: the admin Add and Edit screens carry an Override Permissions control (Override Allowed), and the loan record shows the result in an Overridable column (Yes or No) on the Advance Rule and Eligibility Rule tables.\n\nThe setting changes what the loan officer can do. In the Advance Rule table, a row marked Yes opens a row menu with Edit, Copy, Version History and Delete. A row marked No opens a menu with only Copy and Delete. The edit is not silent either. Editing an Advance Rule, an Eligibility Rule or a Concentration limit on the loan opens a form that shows Last Edited By and a required Reason for Change field (the sample shows "Update in Advance Percentage"), so each exception leaves a stated reason.\n\nWhen no library rule fits, the Add Advance Rule dialog has two tabs. Select Advance Rule lists the product\'s approved rules with their Overridable flag. Create Custom Rule is a form (Effective Date, Rule Name, Asset Category, Minimum, Default and Maximum Advance %, Valuation Basis) for a loan-specific rule. Policy stays central; exceptions are visible, permissioned and, on edit, explained.'}
           keyDecisions={keyDecisions}
           additionalSections={additionalSections}
           closingReflection={closingReflection}

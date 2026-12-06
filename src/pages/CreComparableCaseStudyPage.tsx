@@ -9,16 +9,20 @@ import { caseStudies } from '@/utils/data/caseStudies';
 
 const project = caseStudies.find((p) => p.id === 6)!;
 
-// Temporary stand-in stock photography — not real product screenshots. Swap for actual
-// Figma exports once available; ImagePlaceholder will pick them up automatically once
-// local files exist at these paths.
+// Exports from the CYNC Figma file (LOS page). cre-screens/ holds frames exported for this
+// page; the rest are shared with the Appraisal, Due-Diligence, and Pledge/Link case studies.
 const img = {
   hero: 'appraisal-screens/08-appraisal-component-admin.png',
-  componentLibrary: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=1600',
-  multiProperty: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=1600',
-  floodDetails: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1600',
-  appraisalTab: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600',
-  comparable: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&q=80&w=1600',
+  recordOverview: 'cre-screens/01-cre-record-overview.png',
+  componentLibrary: 'appraisal-screens/06-admin-component-builder.png',
+  multiProperty: 'cpl-in-process-policy-metrics.png',
+  floodDetails: 'due-diligence-screens/04-flood.png',
+  appraisalTab: 'appraisal-screens/02-appraisal-tab-final-value.png',
+  reviewChecklist: 'appraisal-screens/04-review-checklist.png',
+  evaluation: 'cre-screens/02-evaluation.png',
+  comparable: 'due-diligence-screens/06-comparables.png',
+  orderFlood: 'due-diligence-screens/05-order-flood.png',
+  uccRegister: 'due-diligence-screens/07-ucc-register.png',
 };
 
 const verifiedTabs = [
@@ -83,7 +87,7 @@ const keyDecisions = [
   },
   {
     title: 'One Loan, Multiple Pledged Properties',
-    body: "The Problem This Shaped: a single commercial loan is often secured by more than one property — not one collateral record per loan, but exposure spread across several CRE records at once. Showing the loan officer one property's numbers would misrepresent coverage.\n\nThe Decision: the pledge/link relationship supports many-to-many linking. A loan can pledge multiple CRE records and a property can be pledged toward more than one loan. The Pledged Loans tab shows Amount Pledged, Collateral Discount Applied %, Lien Position, and Lien Type per loan, and Total Collateral Amount Pledged, Current Collateral LTV, and Proposed LTV roll up across them. The same mechanism makes cross-collateralization visible from the relationship side. The loan-side view aggregates exposure instead of making the officer open each property and total it by hand.",
+    body: "The Problem This Shaped: a single commercial loan is often secured by more than one property, so exposure is spread across several collateral records at once. Showing the loan officer one property's numbers would misrepresent coverage.\n\nThe Decision: the pledge/link relationship supports many-to-many linking. A loan can pledge several collateral records, and a CRE record's Pledged Loans tab lists every loan it secures (Internal, External, and In-Process sub-tabs, with Loan Name, Loan Type, Lien Position, Lien Type, and Loan Amount). On the loan side, the Collateral view lists each pledged record with its Amount Pledged and Policy LTV, and rolls the totals up across them: Total Collateral Value, Total Amount Pledged, Aggregate Amount Pledged %, and Proposed LTV by collateral value and by amount pledged. The pledge flow itself shows Total Collateral Amount Pledged, Current Collateral LTV, and Proposed LTV while the pledge is being configured. The officer reads coverage from one view instead of opening each property and totaling it by hand.",
     image: img.multiProperty,
   },
   {
@@ -93,7 +97,7 @@ const keyDecisions = [
   },
   {
     title: 'Comparable Property Integration: Map and List Together',
-    body: 'The Problem: comparables need spatial context (where they sit relative to the subject) and structured comparison (price per square foot, transaction type, size, building class). Neither a map alone nor a list alone serves both.\n\nThe Decision: a synchronized dual view where selecting a property in one highlights it in the other, paired with a persistent filter panel because comparable analysis involves frequent filter changes. Confirmed filter fields: Radius, Property type, Transaction type, Building class, Size range.',
+    body: 'The Problem: comparables need spatial context (where they sit relative to the subject) and structured comparison (price per square foot, transaction type, size, classification). Neither a map alone nor a list alone serves both.\n\nThe Decision: Search Comparable puts the results and a map side by side. The subject property and its type sit at the top; the officer searches by address or with Smart Search (Natural Language) and sets a radius. Each result is labeled Sale or Lease and shows its distance from the subject, with the fields that type of comparable needs: sale price, $/Sq. Ft., and cap rate for sales; lease term, rate per square foot, lease type, and rent totals for leases.',
     image: img.comparable,
   },
   {
@@ -341,14 +345,16 @@ const additionalSections = [
 ];
 
 const images = [
-  { filename: 'cre-collateral-record-overview.png', caption: 'CRE collateral record — Overview tab' },
-  { filename: 'cre-component-builder.png', caption: 'Admin → Collateral Management — sub-type component builder' },
-  { filename: 'cre-multi-property-loan-linking.png', caption: 'Loan-side view — exposure aggregated across linked properties' },
-  { filename: 'cre-appraisal-review-checklist.png', caption: 'Review tab — USPAP/FIRREA compliance checklist' },
-  { filename: 'cre-evaluation-tab.png', caption: 'Evaluation tab' },
-  { filename: 'cre-comparable-map-list-view.png', caption: 'Synchronized map/list comparable view with persistent filter panel' },
-  { filename: 'cre-order-flood-mismo.png', caption: 'Order Flood — MISMO request flow' },
-  { filename: 'cre-ucc-register.png', caption: 'Lien & Perfection — UCC register and filing flows' },
+  { filename: img.recordOverview, caption: 'CRE collateral record (Office sub-type): Overview, with the due-diligence tabs in the left navigation' },
+  { filename: img.componentLibrary, caption: 'Admin → Collateral Management → Commercial Real Estate: dragging a component into a sub-type (Healthcare)' },
+  { filename: img.multiProperty, caption: 'Loan-side Collateral view: pledged collateral, including a CRE property, with totals rolled up across them' },
+  { filename: img.appraisalTab, caption: 'Appraisal tab with a final value selected and the success confirmation' },
+  { filename: img.reviewChecklist, caption: 'Review tab: Internal or External Third-Party, then yes/no criteria with a comment per group' },
+  { filename: img.evaluation, caption: 'Evaluation fields of the shared Appraisal component, shown on an agriculture record' },
+  { filename: img.comparable, caption: 'Search Comparable: sale and lease results beside a map, with a radius filter' },
+  { filename: img.floodDetails, caption: 'Flood Details component (shown on a Commodity Crops record)' },
+  { filename: img.orderFlood, caption: 'Order Flood form' },
+  { filename: img.uccRegister, caption: 'Lien & Perfection register with Completed and Expired filings' },
 ];
 
 const closingReflection = [

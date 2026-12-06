@@ -140,7 +140,7 @@ export const caseStudies: Project[] = [
       'Designed admin configuration for Eligibility Rules, Advance Rules, Concentration Rules, Curtailment Schedules, and Rule Packages under the Fleet Financing loan product.',
       'Designed the loan-record Fleet section: applied rules, override states, custom rules, and the vehicle Inventory table.',
       'Designed the full rule lifecycle — add, edit, copy, delete, and version history with a before/after diff — across all five rule objects.',
-      'Designed the AI Rule entry that turns a plain-language advance policy into a structured, editable rule.'
+      'Designed the AI Rule entry that turns a plain-language advance policy into structured rows the officer reviews before saving.'
     ],
     outcomes: [
       'Rules live at the product level; loans inherit them, with Edit Rule, No Override, and custom-rule states made explicit.',
@@ -591,6 +591,40 @@ export const caseStudies: Project[] = [
     ]
   },
   {
+    id: 24,
+    title: 'AI Rule: Writing Advance Rules in Plain Language, Reviewing Them as a Table',
+    subtitle: 'A loan-level assistant that turns a sentence into structured advance rules, shows the structure before anything is saved, and lands the result in the same table a person would fill in by hand.',
+    description: 'On a fleet-financing loan, a credit officer fills in advance rules row by row. The AI Rule modal adds a second way in: describe the rule in plain language, press Generate Rule, and review the same seven columns as structured rows. Nothing becomes part of the loan until the officer reviews those rows and saves.',
+    image: '/case-studies/ai-rule-screens/03-generated-rule.png',
+    category: ['Enterprise Fintech', 'AI-Assisted UX', 'Human Review of Machine Output'],
+    tools: ['Figma'],
+    link: '/work/ai-advance-rule',
+    overview: {
+      challenge: 'Let a person move faster with AI-assisted entry without letting a machine\'s reading of a sentence turn into loan terms unnoticed.',
+      solution: 'A modal on the loan\'s Fleet section: describe the rule, generate it, and review the result as rows in the same seven columns as the manual Advance Rules Configuration table. Quick Examples show what the tool is expected to parse. Saving is explicit, and leaving with unsaved rows or deleting a generated row asks for confirmation.',
+      impact: '• One output shape for manual and AI entry; saved rows are ordinary rows\n• The interpretation is shown as the fields that will be stored, not as prose\n• The manual path stays beside the AI button\n• Confirmation only on the two ways to lose work'
+    },
+    challenge: 'A second input method usually means a second data model, and a model\'s reading of a sentence is only trustworthy if the officer can compare it with what they meant.',
+    process: 'Designed 21 frames in the CYNC Figma file ("Natural Language Fleet Component - AI", LOS page), set on the Fleet loan-record screens: the entry point, the modal and its states, the warnings, and the saved state.',
+    isCaseStudy: true,
+    productType: 'Enterprise Loan Origination & Collateral Management',
+    platforms: 'Web (Enterprise SaaS)',
+    role: 'Senior Product Designer',
+    team: ['Product', 'Engineering'],
+    responsibilities: [
+      'Designed the AI Rule modal: the Describe Your Rule field, Generate Rule, Quick Examples, and the results table.',
+      'Matched the results table to the seven columns of the manual Advance Rules Configuration table.',
+      'Designed the exit-without-adding warning, the delete-rule confirmation, and the saved state.',
+      'Placed the AI Rule entry beside the manual Add Advance Rules path on the Fleet loan record.'
+    ],
+    outcomes: [
+      'AI-generated and hand-entered rules share one shape and one table.',
+      'The officer checks numbers against their sentence before anything is saved.',
+      'Quick Examples show four different rule shapes the tool is expected to read.',
+      'Confirmation on the exits, a plain success message on save.'
+    ]
+  },
+  {
     id: 6,
     title: 'Commercial Real Estate Collateral',
     subtitle: 'One of 11 structurally distinct collateral categories in Cync\'s platform — the highest-integration category, assembling appraisal, comparable, flood, title, tax, environmental, insurance, and lien data into one auditable record, administered through a component-based record builder, and linked to loans that may spread exposure across more than one property.',
@@ -605,7 +639,7 @@ export const caseStudies: Project[] = [
     link: '/work/commercial-real-estate-collateral',
     overview: {
       challenge: 'A CRE record has to assemble evidence from independent sources — appraisal, comparables, flood certification, title, tax assessment, environmental screening, insurance, and lien search — into a single record a credit officer, a compliance reviewer, and an examiner can all rely on. Twelve property sub-types mostly need the same due-diligence data but different property facts.',
-      solution: 'Designed a component-based record builder in Admin — due-diligence components (Appraisal, Flood, Title, Tax, Insurance, Environmental) shared across all twelve sub-types, with only the property-facts component varying — plus a many-to-many loan-to-property pledge/link mechanism, a three-tab Appraisal/Review/Evaluation structure, a UCC filing register with its own lifecycle, and a synchronized map/list comparable-property view.'
+      solution: 'Designed a component-based record builder in Admin — due-diligence components (Appraisal, Flood, Title, Tax, Insurance, Environmental) shared across all twelve sub-types, with only the property-facts component varying — plus a many-to-many loan-to-property pledge/link mechanism, a three-tab Appraisal/Review/Evaluation structure, a UCC filing register with its own lifecycle, and a comparable search that shows sale and lease results beside a map.'
     },
     challenge: 'Commercial Real Estate is the collateral category with the most third-party integration surface and the most compliance-driven due diligence of any type in the platform.',
     process: 'Translated appraisal, title, flood, tax, and environmental due-diligence requirements into the record structure, the sub-type component builder, and the field specs, as foundational designer and de facto business analyst for the category.',
@@ -621,12 +655,12 @@ export const caseStudies: Project[] = [
       'Designed the many-to-many loan-to-property pledge/link mechanism supporting loans secured by more than one CRE property.',
       'Designed the Appraisal Details three-tab structure separating raw appraisal data entry, regulatory-compliance review, and independent evaluation records.',
       'Designed the UCC filing register (Lien & Perfection) modeling liens as filings with their own lifecycle rather than a status field.',
-      'Designed the synchronized map/list comparable-property view with a persistent filter panel (radius, property type, transaction type, building class, size range).'
+      'Designed the Search Comparable view: address search and Smart Search (Natural Language), a radius filter, and sale and lease results beside a map.'
     ],
     outcomes: [
       'Twelve property sub-types assembled from one shared due-diligence component library, rather than built as bespoke screens — adding a new sub-type is a configuration task.',
       'Widest tab set of any collateral category in the platform — a direct consequence of how many independent data sources a CRE underwriting decision depends on.',
-      'Loan-side exposure aggregation across every linked property, rather than requiring manual totaling across individually opened property records.',
+      'Loan-side totals (Total Collateral Value, Total Amount Pledged, Proposed LTV) rolled up across all pledged collateral, rather than totaled by hand across individual records.',
       'Appraisal, Review, and Evaluation kept as separate tabs reflecting three distinct workflows with different owners and regulatory weight.',
       'The same due-diligence components (Environmental, Insurance, Title Search) confirmed reused on non-CRE collateral records, validating the shared-library design.'
     ]
