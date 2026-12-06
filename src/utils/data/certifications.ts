@@ -23,8 +23,10 @@ export const certifications: Certification[] = [{
   {
     title: 'Generative AI for UX Designers',
     issuer: 'Coursera Instructor Network',
+    issued: 'Mar 2025',
     description: 'Specialized certification in applying generative AI and ChatGPT to UX design workflows. Covers AI-assisted design workflows, conversational UX patterns, workflow automation, and ethical considerations for responsible AI experiences.',
     credentialId: 'FS4PK9ZJ12M9',
+    image: '/certificates/FS4PK9ZJ12M9.jpg',
     link: 'https://www.coursera.org/account/accomplishments/verify/FS4PK9ZJ12M9',
     type: 'certification'
   },
@@ -33,6 +35,7 @@ export const certifications: Certification[] = [{
     issuer: 'Anthropic',
     issued: 'Jul 2026',
     credentialId: 'xikeyg3zxtza',
+    image: '/certificates/xikeyg3zxtza.jpg',
     link: 'https://verify.skilljar.com/c/xikeyg3zxtza',
     type: 'certification'
   },
@@ -41,6 +44,7 @@ export const certifications: Certification[] = [{
     issuer: 'Anthropic',
     issued: 'Jul 2026',
     credentialId: '3ngki3hviuar',
+    image: '/certificates/3ngki3hviuar.jpg',
     link: 'https://verify.skilljar.com/c/3ngki3hviuar',
     type: 'certification'
   },
@@ -49,6 +53,7 @@ export const certifications: Certification[] = [{
     issuer: 'Anthropic',
     issued: 'Jul 2026',
     credentialId: 'w86dcjcunc5m',
+    image: '/certificates/w86dcjcunc5m.jpg',
     link: 'https://verify.skilljar.com/c/w86dcjcunc5m',
     type: 'certification'
   },
@@ -57,6 +62,7 @@ export const certifications: Certification[] = [{
     issuer: 'Anthropic',
     issued: 'Jul 2026',
     credentialId: 'yrp29sunnufd',
+    image: '/certificates/yrp29sunnufd.jpg',
     link: 'https://verify.skilljar.com/c/yrp29sunnufd',
     type: 'certification'
   },
@@ -65,6 +71,7 @@ export const certifications: Certification[] = [{
     issuer: 'Anthropic',
     issued: 'Mar 2026',
     credentialId: 'icstrxtf8mg5',
+    image: '/certificates/icstrxtf8mg5.jpg',
     link: 'https://verify.skilljar.com/c/icstrxtf8mg5',
     type: 'certification'
   },
@@ -74,6 +81,7 @@ export const certifications: Certification[] = [{
     issued: 'Apr 2025',
     description: 'Microsoft course covering the fundamentals of UI/UX design.',
     credentialId: 'TEVZ3KW4DW64',
+    image: '/certificates/TEVZ3KW4DW64.jpg',
     link: 'https://www.coursera.org/account/accomplishments/records/TEVZ3KW4DW64',
     type: 'certification'
   }];
