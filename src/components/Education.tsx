@@ -1,3 +1,4 @@
+import { certifications } from '@/utils/data/certifications';
 import React from 'react';
 import { GraduationCap, Award, ExternalLink } from 'lucide-react';
 const Education = () => {
@@ -7,81 +8,7 @@ const Education = () => {
     description: 'Comprehensive degree in Information Technology providing foundational knowledge in systems design, technology principles, and digital transformation.',
     type: 'education'
   }];
-  const certifications = [{
-    title: 'Google UX Design Professional Certificate',
-    issuer: 'Google · Coursera',
-    description: 'Comprehensive certification in UX design principles, research methodologies, design thinking, prototyping, wireframing, and usability testing. Covers end-to-end UX design process from problem discovery through testing and iteration.',
-    credentialId: 'YFMCQB9B53QO',
-    link: 'https://www.coursera.org/account/accomplishments/specialization/YFMCQB9B53QO',
-    image: '/lovable-uploads/40a88f6c-2ff7-46f9-a46b-c70eecdba6e3.png',
-    type: 'certification'
-  },
-  {
-    title: 'Generative AI for UX Designers',
-    issuer: 'Coursera Instructor Network',
-    description: 'Specialized certification in applying generative AI and ChatGPT to UX design workflows. Covers AI-assisted design workflows, conversational UX patterns, workflow automation, and ethical considerations for responsible AI experiences.',
-    credentialId: 'FS4PK9ZJ12M9',
-    link: 'https://www.coursera.org/account/accomplishments/verify/FS4PK9ZJ12M9',
-    type: 'certification'
-  },
-  {
-    title: 'Introduction to Claude Cowork',
-    issuer: 'Anthropic',
-    issued: 'Jul 2026',
-    credentialId: 'xikeyg3zxtza',
-    link: 'https://verify.skilljar.com/c/xikeyg3zxtza',
-    type: 'certification'
-  },
-  {
-    title: 'Claude Platform 101',
-    issuer: 'Anthropic',
-    issued: 'Jul 2026',
-    credentialId: '3ngki3hviuar',
-    link: 'https://verify.skilljar.com/c/3ngki3hviuar',
-    type: 'certification'
-  },
-  {
-    title: 'Claude Code 101',
-    issuer: 'Anthropic',
-    issued: 'Jul 2026',
-    credentialId: 'w86dcjcunc5m',
-    link: 'https://verify.skilljar.com/c/w86dcjcunc5m',
-    type: 'certification'
-  },
-  {
-    title: 'Claude 101',
-    issuer: 'Anthropic',
-    issued: 'Jul 2026',
-    credentialId: 'yrp29sunnufd',
-    link: 'https://verify.skilljar.com/c/yrp29sunnufd',
-    type: 'certification'
-  },
-  {
-    title: 'AI Fluency Framework & Foundations',
-    issuer: 'Anthropic',
-    issued: 'Mar 2026',
-    credentialId: 'icstrxtf8mg5',
-    link: 'https://verify.skilljar.com/c/icstrxtf8mg5',
-    type: 'certification'
-  },
-  {
-    title: 'Fundamentals of UI/UX Design',
-    issuer: 'Microsoft · Coursera',
-    issued: 'Apr 2025',
-    description: 'Microsoft course covering the fundamentals of UI/UX design.',
-    credentialId: 'TEVZ3KW4DW64',
-    link: 'https://www.coursera.org/account/accomplishments/records/TEVZ3KW4DW64',
-    type: 'certification'
-  }] as {
-    title: string;
-    issuer: string;
-    description?: string;
-    issued?: string;
-    credentialId?: string;
-    link?: string;
-    image?: string;
-    type: string;
-  }[];
+
   return <section id="education" className="py-24 bg-gray-50 dark:bg-gray-900">
       <div className="section-container">
         <div className="text-center max-w-2xl mx-auto mb-16">

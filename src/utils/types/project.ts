@@ -1,5 +1,5 @@
 
-import { IconType } from '../iconMappings';
+import type { IconType } from '../iconMappings.js';
 
 // Define project types
 export interface ProjectMetric {

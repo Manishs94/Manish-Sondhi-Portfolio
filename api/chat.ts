@@ -1,4 +1,5 @@
 import { aiService, AIUnavailableError } from '../src/lib/ai-service.js';
+import { pipeChatStream } from '../src/lib/chat-stream.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
@@ -14,21 +15,14 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: 'Missing or invalid "message" field' });
   }
 
-  try {
-    const oidcToken = req.headers?.['x-vercel-oidc-token'];
-    const response = await aiService.generateResponse(
+  const oidcToken = req.headers?.['x-vercel-oidc-token'];
+  await pipeChatStream(res, (onText) =>
+    aiService.streamResponse(
       message.trim(),
       Array.isArray(history) ? history : [],
+      onText,
       typeof oidcToken === 'string' ? oidcToken : undefined
-    );
-    res.setHeader('Cache-Control', 'no-store');
-    return res.status(200).json({ response });
-  } catch (error) {
-    console.error('Chat API error:', error);
-    // `fallback: true` tells the client to answer from its built-in responder.
-    return res.status(error instanceof AIUnavailableError ? 503 : 502).json({
-      error: 'AI response unavailable',
-      fallback: true,
-    });
-  }
+    ),
+    (error) => (error instanceof AIUnavailableError ? 503 : 502)
+  );
 }

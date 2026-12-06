@@ -1,4 +1,4 @@
-import { Project } from '../types/project';
+import type { Project } from '../types/project.js';
 
 // Case studies - in-depth projects
 export const caseStudies: Project[] = [

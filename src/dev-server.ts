@@ -3,6 +3,7 @@ import express, { Request, Response } from 'express';
 import cors from 'cors';
 import nodemailer from 'nodemailer';
 import { aiService, AIUnavailableError } from './lib/ai-service.js';
+import { pipeChatStream } from './lib/chat-stream.js';
 
 const app = express();
 const PORT = process.env.DEV_SERVER_PORT || 3001;
@@ -100,28 +101,21 @@ app.post('/api/contact', async (req: Request, res: Response) => {
   }
 });
 
-// Chat endpoint: receives POST /api/chat and calls aiService.generateResponse
+// Chat endpoint: streams the assistant's answer as plain text (same contract as api/chat.ts).
 app.post('/api/chat', async (req: Request, res: Response) => {
-  try {
-    const { message, history } = req.body;
+  const { message, history } = req.body;
 
-    if (!message || typeof message !== 'string') {
-      return res.status(400).json({ error: 'Missing or invalid "message" field' });
-    }
-
-    console.log(`[${new Date().toISOString()}] Chat request: "${message.substring(0, 50)}..."`);
-
-    const response = await aiService.generateResponse(message.trim(), Array.isArray(history) ? history : []);
-
-    res.json({ response });
-  } catch (error) {
-    console.error('Error in /api/chat endpoint:', error);
-    // `fallback: true` tells the client to answer from its built-in responder.
-    res.status(error instanceof AIUnavailableError ? 503 : 502).json({
-      error: 'AI response unavailable',
-      fallback: true,
-    });
+  if (!message || typeof message !== 'string' || !message.trim()) {
+    return res.status(400).json({ error: 'Missing or invalid "message" field' });
   }
+
+  console.log(`[${new Date().toISOString()}] Chat request: "${message.substring(0, 50)}..."`);
+
+  await pipeChatStream(
+    res,
+    (onText) => aiService.streamResponse(message.trim(), Array.isArray(history) ? history : [], onText),
+    (error) => (error instanceof AIUnavailableError ? 503 : 502)
+  );
 });
 
 // Start the server

@@ -113,7 +113,8 @@ a:focus-visible {
 /* Skip to content link for accessibility */
 .skip-to-content {
   position: absolute;
-  top: -40px;
+  /* Fully off-screen until focused; -40px let its bottom edge peek out at the top of every page. */
+  top: -100px;
   left: 6px;
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
