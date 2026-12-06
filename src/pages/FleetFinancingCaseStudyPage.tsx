@@ -17,6 +17,11 @@ const img = {
   advanceRules: 'fleet-screens/01-advance-rules.png',
   concentration: 'fleet-screens/02-concentration-limits.png',
   versionDiff: 'fleet-screens/03-version-history-diff.png',
+  menuOverridable: 'fleet-screens/04-row-menu-overridable.png',
+  menuNoOverride: 'fleet-screens/05-row-menu-no-override.png',
+  reasonForChange: 'fleet-screens/06-loan-edit-reason-for-change.png',
+  addAdvanceRule: 'fleet-screens/07-add-advance-rule-select.png',
+  eligibilityConditions: 'fleet-screens/08-admin-eligibility-conditions.png',
 };
 
 const Strong: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -100,6 +105,7 @@ const keyDecisions = [
   {
     title: 'Eligibility as Composable Conditions, Not a Fixed Checklist',
     body: 'Eligibility is built from Field / Operator / Value rows the administrator adds and removes, so lenders define their own tests (for example Title Status = Clean, Vehicle Age and Mileage ceilings, an EV Battery Health floor, a Location restriction) instead of the product hardcoding one lender\'s policy.',
+    image: img.eligibilityConditions,
   },
   {
     title: 'Warning Thresholds Before Hard Limits',
@@ -237,6 +243,47 @@ const additionalSections = [
             </p>
           </div>
           <div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {[
+                { file: img.menuOverridable, alt: 'Row menu for an overridable rule' },
+                { file: img.menuNoOverride, alt: 'Row menu for a rule that cannot be overridden' },
+              ].map((shot) => (
+                <div key={shot.file} className="rounded-2xl overflow-hidden bg-portfolio-bg-light">
+                  <img src={`/case-studies/${shot.file}`} alt={shot.alt} className="w-full h-auto" />
+                </div>
+              ))}
+            </div>
+            <p className="text-sm text-portfolio-text-light leading-relaxed mt-3">
+              <Strong>Overridable: Yes vs. No</Strong> — the same rule on the loan record. With
+              Overridable set to Yes, the row menu offers Edit, Copy, Version History, and Delete; with
+              No, only Copy and Delete.
+            </p>
+          </div>
+          <div>
+            <ImagePlaceholder filename={img.reasonForChange} caption="Edit Advance Rule on the loan" aspect="wide" />
+            <p className="text-sm text-portfolio-text-light leading-relaxed mt-3">
+              <Strong>Edit Advance Rule on the loan</Strong> — Minimum, Default, and Maximum Advance %
+              are editable; Last Edited By is shown, and Save is shown inactive while the required Reason for
+              Change is empty.
+            </p>
+          </div>
+          <div>
+            <ImagePlaceholder filename={img.addAdvanceRule} caption="Add Advance Rule" aspect="wide" />
+            <p className="text-sm text-portfolio-text-light leading-relaxed mt-3">
+              <Strong>Add Advance Rule</Strong> — the Select Advance Rule tab lists the product's
+              rules with their Overridable flag; Create Custom Rule sits beside it for a loan-specific
+              rule.
+            </p>
+          </div>
+          <div>
+            <ImagePlaceholder filename={img.eligibilityConditions} caption="Edit Eligibility Rule (Admin)" aspect="wide" />
+            <p className="text-sm text-portfolio-text-light leading-relaxed mt-3">
+              <Strong>Edit Eligibility Rule (Admin)</Strong> — Field / Operator / Value conditions
+              (Days in Stock, Mileage, Title Status) with Add Conditions, the Override Allowed toggle
+              under Override Permissions, Effective Date, and a required Reason for Change.
+            </p>
+          </div>
+          <div>
             <ImagePlaceholder filename={img.concentration} caption="Concentration Limits" aspect="wide" />
             <p className="text-sm text-portfolio-text-light leading-relaxed mt-3">
               <Strong>Concentration Limits</Strong> — Maximum and Warning thresholds (percentage and
@@ -313,6 +360,7 @@ const FleetFinancingCaseStudyPage = () => {
           overviewText="Fleet financing (dealer floor-plan and vehicle inventory lending) is governed by rules a lender applies to every vehicle: whether it qualifies, how much can be advanced against it, how concentrated the portfolio may become in one manufacturer or region, and how fast the advance must be paid down."
           problemTitle="A System, Not a Screen"
           problemText="The design problem was not a screen. It was a system: let an administrator define those four kinds of rules once, bundle them, and have each loan inherit the right package, while still letting an authorized user override a rule on a specific loan, with a record of what changed."
+          hardDecisionImage={img.reasonForChange}
           hardDecisionIntro="Rules Live at the Product Level; Loans Inherit and Override."
           hardDecisionBody={'The problem: if every loan officer typed their own advance percentages and limits, two loans on the same product would disagree and nobody could audit why.\n\nThe decision: rules are authored once in Administration under the loan product and applied to loans. Whether a loan can change a rule is itself a setting on the rule: the admin Add and Edit screens carry an Override Permissions control (Override Allowed), and the loan record shows the result in an Overridable column (Yes or No) on the Advance Rule and Eligibility Rule tables.\n\nThe setting changes what the loan officer can do. In the Advance Rule table, a row marked Yes opens a row menu with Edit, Copy, Version History and Delete. A row marked No opens a menu with only Copy and Delete. The edit is not silent either. Editing an Advance Rule, an Eligibility Rule or a Concentration limit on the loan opens a form that shows Last Edited By and a required Reason for Change field (the sample shows "Update in Advance Percentage"), so each exception leaves a stated reason.\n\nWhen no library rule fits, the Add Advance Rule dialog has two tabs. Select Advance Rule lists the product\'s approved rules with their Overridable flag. Create Custom Rule is a form (Effective Date, Rule Name, Asset Category, Minimum, Default and Maximum Advance %, Valuation Basis) for a loan-specific rule. Policy stays central; exceptions are visible, permissioned and, on edit, explained.'}
           keyDecisions={keyDecisions}
